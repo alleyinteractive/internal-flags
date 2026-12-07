@@ -1,8 +1,8 @@
 # Build files
 build
-bower_components
-node_modules
 vendor
+composer.lock
+node_modules
 
 # Log files
 *.log

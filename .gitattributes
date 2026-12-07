@@ -6,10 +6,14 @@
 # Via WPCS.
 #
 /.github export-ignore
-/phpcs.xml export-ignore
+/.phpcs.xml export-ignore
 /.phpcs export-ignore
+/phpstan.neon export-ignore
 /phpunit.xml export-ignore
+/rector.php export-ignore
 /tests export-ignore
+/.wp-env.json export-ignore
+/CLAUDE.md export-ignore
 
 #
 # Auto detect text files and perform LF normalization.
