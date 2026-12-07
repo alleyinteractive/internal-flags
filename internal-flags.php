@@ -3,7 +3,7 @@
  * Plugin Name: Internal Flags
  * Plugin URI: https://github.com/alleyinteractive/internal-flags
  * Description: Use a hidden taxonomy to improve expensive queries.
- * Version: 0.2.0
+ * Version: 0.3.0
  * Author: Alley Interactive
  * Author URI: https://alley.com/
  * Requires at least: 6.5

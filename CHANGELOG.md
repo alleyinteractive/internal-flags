@@ -2,7 +2,7 @@
 
 All notable changes to `Internal Flags` will be documented in this file.
 
-## Unreleased
+## 0.3.0 - 2026-12-07
 
 - Requires PHP 8.3+ and WordPress 6.5+.
 - Adds strict types, return types, and PHPStan (level max) and Rector checks.
