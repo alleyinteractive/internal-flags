@@ -1,64 +1,104 @@
-Internal Flags
-==============
+# Internal Flags
 
-[![Testing Suite](https://github.com/alleyinteractive/internal-flags/actions/workflows/unit-test.yml/badge.svg)](https://github.com/alleyinteractive/internal-flags/actions/workflows/unit-test.yml)
+[![All Pull Request Tests](https://github.com/alleyinteractive/internal-flags/actions/workflows/all-pr-tests.yml/badge.svg)](https://github.com/alleyinteractive/internal-flags/actions/workflows/all-pr-tests.yml)
 
-Creates a hidden taxonomy to improve expensive query performance by not relying on
-meta queries. Allows for 'flags' to be set/unset on posts easily and entirely hidden
-from the end-user.
+Internal Flags registers a hidden taxonomy that lets you set and clear "flags" on posts. Querying a flag runs a taxonomy query instead of a meta query, which is much cheaper on large sites. Flags are never shown to users.
 
-## Instructions
+## Requirements
 
-By default, the internal taxonomy will be added to all registered post types.
+- PHP 8.3+
+- WordPress 6.5+
 
-## Common Use Cases
-- Hiding from archives/searches
-- Posts by an author (where author is stored as a meta normally)
-- Showing/hiding sponsored posts
+## Installation
+
+Install the plugin with Composer:
+
+```sh
+composer require alleyinteractive/internal-flags
+```
+
+Or download a release from GitHub and activate it like any other plugin.
 
 ## Usage
 
-### Setting a flag on a post
+The taxonomy is registered for every post type that exists when `init` runs. Flags are term slugs, and a flag's term is created the first time the flag is used.
+
+### Set a flag on a post
+
 ```php
-use Internal_Flags\set_flag;
+use function Internal_Flags\set_flag;
+
 set_flag( 'hide-from-archives', $post_id );
 ```
 
-### Removing a flag on a post
+### Remove a flag from a post
+
 ```php
-use Internal_Flags\remove_flag;
+use function Internal_Flags\remove_flag;
+
 remove_flag( 'hide-from-archives', $post_id );
 ```
 
-### Checking if a flag is on a post
+### Check whether a post has a flag
+
 ```php
-use Internal_Flags\has_flag;
+use function Internal_Flags\has_flag;
+
 has_flag( 'hide-from-archives', $post_id ); // bool
 ```
 
-### Searching for posts with a flag
+### Query posts with a flag
+
 ```php
-use Internal_Flags\get_flag_tax_query;
+use function Internal_Flags\get_flag_tax_query;
+
 $posts = new \WP_Query(
 	[
 		// ...
 		'tax_query' => [
-			get_flag_tax_query( 'show-on-page' )
+			get_flag_tax_query( 'show-on-page' ),
 		],
-	],
+	]
 );
 ```
 
-### Searching for posts without a flag
-_Inverse of the above_
+### Query posts without a flag
+
+Pass `false` as the second argument to exclude posts that have the flag:
+
 ```php
-use Internal_Flags\get_flag_tax_query;
+use function Internal_Flags\get_flag_tax_query;
+
 $posts = new \WP_Query(
 	[
 		// ...
 		'tax_query' => [
-			get_flag_tax_query( 'hide-from-archives', false )
+			get_flag_tax_query( 'hide-from-archives', false ),
 		],
-	],
+	]
 );
 ```
+
+## Common use cases
+
+- Hiding posts from archives or search
+- Finding posts by an author stored in post meta
+- Showing or hiding sponsored posts
+
+## Testing
+
+```sh
+composer install
+composer test      # phpcs, phpstan, rector, then phpunit
+composer phpunit   # tests only
+```
+
+Tests use [Mantle Testkit](https://mantle.alley.com/docs/testing/testkit). Set `MANTLE_USE_SQLITE=true` to run them without MySQL.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+The GNU General Public License (GPL) license. See [LICENSE](LICENSE).

@@ -1,19 +1,16 @@
 <?php
 /**
- * PHPUnit bootstrap file
+ * Internal Flags Tests: Bootstrap
  *
- * @package Internal_Flags
+ * @package internal-flags
  */
 
-use function Mantle\Testing\tests_add_filter;
+declare(strict_types=1);
 
-require __DIR__ . '/../vendor/wordpress-autoload.php';
-
-\Mantle\Testing\install(
-	fn () => tests_add_filter(
-		'muplugins_loaded',
-		function() {
-			require_once __DIR__ . '/../internal-flags.php';
-		}
-	),
-);
+/**
+ * Visit {@see https://mantle.alley.com/testing/test-framework.html} to learn more.
+ */
+\Mantle\Testing\manager()
+	->maybe_rsync_plugin()
+	->loaded( fn () => require_once __DIR__ . '/../internal-flags.php' )
+	->install();

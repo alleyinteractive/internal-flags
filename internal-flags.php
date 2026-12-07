@@ -1,17 +1,27 @@
 <?php
 /**
- * Plugin Name:     Internal Flags
- * Plugin URI:      https://alley.co/
- * Description:     Use a hidden taxonomy to improve expensive queries.
- * Author:          Alley Interactive
- * Author URI:      https://alley.co/
- * Text Domain:     internal-flags
- * Version:         0.2.0
+ * Plugin Name: Internal Flags
+ * Plugin URI: https://github.com/alleyinteractive/internal-flags
+ * Description: Use a hidden taxonomy to improve expensive queries.
+ * Version: 0.2.0
+ * Author: Alley Interactive
+ * Author URI: https://alley.com/
+ * Requires at least: 6.5
+ * Requires PHP: 8.3
+ * License: GPL-2.0-or-later
  *
- * @package         Internal_Flags
+ * Text Domain: internal-flags
+ *
+ * @package internal-flags
  */
 
+declare(strict_types=1);
+
 namespace Internal_Flags;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 /**
  * Taxonomy name.
@@ -23,7 +33,7 @@ const TAXONOMY = 'internal-flags';
 /**
  * Register the internal flags taxonomy.
  */
-function register_taxonomy() {
+function register_taxonomy(): void {
 	\register_taxonomy(
 		TAXONOMY,
 		\array_keys( \get_post_types() ),
@@ -34,14 +44,13 @@ function register_taxonomy() {
 		]
 	);
 }
-\add_filter( 'init', __NAMESPACE__ . '\register_taxonomy' );
+\add_action( 'init', __NAMESPACE__ . '\register_taxonomy' );
 
 /**
  * Set an internal flag for a post.
  *
  * @param string $flag Flag to set.
  * @param int    $post_id Post ID.
- * @return bool
  */
 function set_flag( string $flag, int $post_id ): bool {
 	$term_id = get_flag_term_id( $flag );
@@ -64,7 +73,7 @@ function set_flag( string $flag, int $post_id ): bool {
  * @param string $flag Flag to set.
  * @param int    $post_id Post ID.
  */
-function remove_flag( string $flag, int $post_id ) {
+function remove_flag( string $flag, int $post_id ): void {
 	$term_id = get_flag_term_id( $flag );
 	if ( ! $term_id ) {
 		return;
@@ -80,7 +89,6 @@ function remove_flag( string $flag, int $post_id ) {
  *
  * @param string $flag Flag to check.
  * @param int    $post_id Post ID.
- * @return bool
  */
 function has_flag( string $flag, int $post_id ): bool {
 	return \has_term( $flag, TAXONOMY, $post_id );
@@ -94,7 +102,7 @@ function has_flag( string $flag, int $post_id ): bool {
  *
  * @param string $flag Flag name.
  * @param bool   $includes Include or does not include posts with the flag.
- * @return array
+ * @return array<string, mixed>
  */
 function get_flag_tax_query( string $flag, bool $includes = true ): array {
 	$term_id = get_flag_term_id( $flag );
@@ -115,7 +123,6 @@ function get_flag_tax_query( string $flag, bool $includes = true ): array {
  * Get the term ID for a flag.
  *
  * @param string $flag Flag name.
- * @return int|null
  */
 function get_flag_term_id( string $flag ): ?int {
 	$term = \get_term_by( 'slug', $flag, TAXONOMY );
@@ -140,6 +147,5 @@ function get_flag_term_id( string $flag ): ?int {
 		return (int) $term['term_id'];
 	}
 
-
-	return (int) $term->term_id;
+	return $term->term_id;
 }

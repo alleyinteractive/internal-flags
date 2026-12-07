@@ -1,11 +1,15 @@
 <?php
 /**
- * Test_Internal_Flags class file
+ * Internal Flags Tests: Internal Flags Test
  *
- * @package Internal_Flags
+ * @package internal-flags
  */
 
-use Mantle\Testkit\Test_Case;
+declare(strict_types=1);
+
+namespace Internal_Flags\Tests\Feature;
+
+use Internal_Flags\Tests\TestCase;
 
 use function Internal_Flags\{
 	get_flag_tax_query,
@@ -17,13 +21,13 @@ use function Internal_Flags\{
 /**
  * Test Internal Flags
  */
-class Test_Internal_Flags extends Test_Case {
+class InternalFlagsTest extends TestCase {
 
 	/**
 	 * Test setting a flag.
 	 */
-	public function test_setting_flag() {
-		$post_id = $this->factory->post->create();
+	public function test_setting_flag(): void {
+		$post_id = static::factory()->post->create();
 		$this->assertFalse( has_flag( 'flag-to-check', $post_id ) );
 
 		set_flag( 'flag-to-check', $post_id );
@@ -36,8 +40,8 @@ class Test_Internal_Flags extends Test_Case {
 	/**
 	 * Test querying posts with a flag.
 	 */
-	public function test_querying_flags() {
-		$post_id = $this->factory->post->create();
+	public function test_querying_flags(): void {
+		$post_id = static::factory()->post->create();
 		set_flag( 'query-flag', $post_id );
 
 		$post_ids = \get_posts(
